@@ -24,6 +24,9 @@
             <label>Attendees <span class="hint">Up to {{ $facility->capacity }}</span>
                 <input type="number" name="attendees" value="{{ old('attendees', 1) }}" min="1" max="{{ $facility->capacity }}" required>
             </label>
+            <label>Repeat every week for <span class="hint">1 to 14 weeks</span>
+                <input type="number" name="repeat_weeks" value="{{ old('repeat_weeks', 1) }}" min="1" max="14">
+            </label>
             <div><button class="btn" type="submit">Request booking</button></div>
         </form>
     </section>

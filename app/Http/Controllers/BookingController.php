@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\CancelBooking;
 use App\Actions\CreateBooking;
+use App\Actions\CreateWeeklyBookings;
 use App\Data\BookingData;
 use App\Http\Requests\StoreBookingRequest;
 use App\Models\Booking;
@@ -23,8 +24,17 @@ class BookingController extends Controller
         return view('bookings.index', compact('bookings'));
     }
 
-    public function store(StoreBookingRequest $request, CreateBooking $createBooking): RedirectResponse
+    public function store(StoreBookingRequest $request, CreateBooking $createBooking, CreateWeeklyBookings $createWeekly): RedirectResponse
     {
+        $weeks = (int) $request->validated('repeat_weeks', 1);
+
+        if ($weeks > 1) {
+            $bookings = $createWeekly->handle($request->user(), $request->facility(), BookingData::from($request->validated()), $weeks);
+
+            return redirect()->route('bookings.index')
+                ->with('status', count($bookings).' weekly bookings received. An admin will confirm them shortly.');
+        }
+
         $booking = $createBooking->handle($request->user(), $request->facility(), BookingData::from($request->validated()));
 
         return redirect()->route('bookings.show', $booking)
