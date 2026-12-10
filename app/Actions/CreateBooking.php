@@ -7,6 +7,7 @@ use App\Jobs\PushBookingToCalendar;
 use App\Mail\BookingReceived;
 use App\Models\Booking;
 use App\Models\Facility;
+use App\Models\FacilityClosure;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -26,6 +27,12 @@ class CreateBooking
     {
         if (! $facility->isOpenBetween($data->startsAt, $data->endsAt)) {
             throw ValidationException::withMessages(['starts_at' => 'The facility is closed at that time.']);
+        }
+
+        $closure = FacilityClosure::overlapping($facility->id, $data->startsAt->toDateTimeString(), $data->endsAt->toDateTimeString())->first();
+
+        if ($closure) {
+            throw ValidationException::withMessages(['starts_at' => "The facility is closed then: {$closure->reason}."]);
         }
 
         if ($data->attendees > $facility->capacity) {

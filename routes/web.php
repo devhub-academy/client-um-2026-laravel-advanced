@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\ApprovalController;
+use App\Http\Controllers\Admin\ClosureController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UsageExportController;
 use App\Http\Controllers\Auth\LoginController;
@@ -34,5 +35,6 @@ Route::middleware(['auth', 'tenant'])->group(function () {
         Route::post('/approvals/{booking}/approve', [ApprovalController::class, 'approve'])->name('approvals.approve');
         Route::post('/approvals/{booking}/reject', [ApprovalController::class, 'reject'])->name('approvals.reject');
         Route::get('/reports/usage.csv', UsageExportController::class)->name('reports.usage');
+        Route::post('/facilities/{facility}/closures', [ClosureController::class, 'store'])->name('closures.store');
     });
 });

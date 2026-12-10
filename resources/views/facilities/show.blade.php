@@ -29,6 +29,25 @@
             </label>
             <div><button class="btn" type="submit">Request booking</button></div>
         </form>
+
+        @can('admin')
+            <h2>Close for repairs</h2>
+            <form class="form" method="POST" action="{{ route('admin.closures.store', $facility) }}">
+                @csrf
+                <div class="row">
+                    <label>From
+                        <input type="datetime-local" name="starts_at" required>
+                    </label>
+                    <label>Until
+                        <input type="datetime-local" name="ends_at" required>
+                    </label>
+                </div>
+                <label>Reason
+                    <input type="text" name="reason" maxlength="255" required>
+                </label>
+                <div><button class="btn danger" type="submit">Close and tell everyone booked</button></div>
+            </form>
+        @endcan
     </section>
 
     <section>
