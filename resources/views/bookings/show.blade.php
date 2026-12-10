@@ -24,13 +24,21 @@
         @foreach ($booking->transitions as $change)
             <tr>
                 <td>{{ $change->created_at->format('D j M, H:i') }}</td>
-                <td>{{ $change->user->name }}</td>
+                <td>{{ $change->user->name ?? 'Tempah' }}</td>
                 <td>{{ ucfirst($change->from) }} → {{ ucfirst($change->to) }}</td>
                 <td>{{ $change->reason ?? '–' }}</td>
             </tr>
         @endforeach
         </tbody>
     </table>
+@endif
+
+@if ($booking->status === 'approved' && $booking->user_id === auth()->id() && ! $booking->checked_in_at)
+    <form method="POST" action="{{ route('bookings.check-in', $booking) }}">
+        @csrf
+        <button class="btn" type="submit">Check in</button>
+        <span class="hint">From 15 minutes before the start until 15 minutes after</span>
+    </form>
 @endif
 
 @if ($booking->isActive() && $booking->user_id === auth()->id())

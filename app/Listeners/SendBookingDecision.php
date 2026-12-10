@@ -13,7 +13,8 @@ class SendBookingDecision implements ShouldQueue
 {
     public function handle(BookingStatusChanged $event): void
     {
-        if ($event->status === BookingStatus::Cancelled) {
+        // Only an admin's decision is mailed; cancellations and no-shows are not decisions.
+        if (! in_array($event->status, [BookingStatus::Approved, BookingStatus::Rejected], true)) {
             return;
         }
 
