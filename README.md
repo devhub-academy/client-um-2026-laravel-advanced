@@ -4,7 +4,7 @@ Facility booking for a university: faculties, buildings, rooms, labs, halls and 
 book a slot, faculty admins approve it. There is a web app and an API for the mobile app.
 
 This is the lab app for **Web Application Development with Laravel: Advanced Level** (Universiti Malaya).
-Users have reported fourteen problems with it. Each one has a GitHub issue, a lab page and a set of failing tests
+Users have reported seventeen problems with it. Each one has a GitHub issue, a lab page and a set of failing tests
 (Issue 6 is about measuring, so it has no tests).
 Your job during the week is to fix them.
 
@@ -89,6 +89,9 @@ curl -s -X POST http://localhost:8000/api/v1/tokens \
 | 12 | 5 | The test suite fails on Fridays and sometimes at random |
 | 13 | Bonus | Two people see the same room as free |
 | 14 | Bonus | When a booking is cancelled, the slot just sits empty |
+| 15 | Extra | Weekly lectures are booked one week at a time |
+| 16 | Extra | A room closes for repairs and nobody is told |
+| 17 | Extra | Booked and never came |
 
 Each issue except 6 has its tests in `tests/Issues/IssueNNTest.php`. They describe what the app should do, so they are
 red until the issue is fixed. Run one issue's tests with:
