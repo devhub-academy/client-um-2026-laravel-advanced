@@ -9,7 +9,7 @@ Users have reported eighteen problems with it. Each one has a GitHub issue, a la
 Your job during the week is to fix them.
 
 > `main` starts with the problems only. The answer to an issue is added after it is taught, one commit per issue.
-> Answered so far: Issues 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 and 17. Issue 6 is measuring only, so it has no code answer.
+> Answered so far: Issues 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 and 18. Issue 6 is measuring only, so it has no code answer.
 
 ## Setup
 
