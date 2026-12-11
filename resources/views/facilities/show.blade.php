@@ -99,7 +99,7 @@
         <label>Attendees <span class="hint">Up to {{ $facility->capacity }}</span>
             <input type="number" name="attendees" value="{{ old('attendees', 1) }}" min="1" max="{{ $facility->capacity }}" required>
         </label>
-        <div><button class="btn" type="submit">Request every week</button></div>
+        <div><button class="btn" type="submit">Request every week</button> <span class="hint">Public holidays are skipped.</span></div>
     </form>
 </section>
 @endsection

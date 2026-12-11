@@ -39,6 +39,11 @@ class CreateBooking
             throw ValidationException::withMessages(['attendees' => "The facility only fits {$facility->capacity} people."]);
         }
 
+        // Here, not in a controller, so the website, the API and the import all refuse a holiday.
+        if ($holiday = $facility->holidayOn($data->startsAt)) {
+            throw ValidationException::withMessages(['starts_at' => "{$data->startsAt->format('j M Y')} is a public holiday: {$holiday->name}."]);
+        }
+
         $booking = DB::transaction(function () use ($user, $facility, $data, $status) {
             // Only one booking per facility at a time: the second request waits here, then sees the first one's row.
             Facility::whereKey($facility->id)->lockForUpdate()->first();

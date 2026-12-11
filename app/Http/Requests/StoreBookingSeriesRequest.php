@@ -9,7 +9,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Validator;
 
 /**
- * Checks the shape of the series only. Opening hours, capacity and clashes are checked per week.
+ * Checks the shape of the series only. Opening hours, capacity, clashes and holidays are checked per week.
  */
 class StoreBookingSeriesRequest extends FormRequest
 {
